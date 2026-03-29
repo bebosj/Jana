@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Her 💕</title>
+    <!-- okay so im not the best at coding but i tried really hard on this one - hope she likes it -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        /* custom stuff cuz i wanted it to look special */
+        .handwriting { font-family: 'Pacifico', cursive; }
+        .fade-in { animation: fadeIn 2s ease-in; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, 15px); }
+            100% { transform: translate(0, -0px); }
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #ec4899, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 3s linear infinite;
+        }
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+        /* secret easter egg hover effects lol */
+        .secret-hover:hover {
+            transform: scale(1.05) rotate(1deg);
+            transition: all 0.3s;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 min-h-screen text-gray-800 font-['Inter']">
+    
+    <!-- navigation that i made at like 1am -->
+    <nav class="p-6 flex justify-between items-center max-w-6xl mx-auto">
+        <div class="handwriting text-2xl text-pink-600">For You 💌</div>
+        <div class="flex gap-4 text-sm font-medium text-gray-600">
+            <a href="#home" class="hover:text-pink-600 transition">Home</a>
+            <a href="#why" class="hover:text-pink-600 transition">Why I Like You</a>
+            <a href="#voice" class="hover:text-pink-600 transition">Your Voice</a>
+        </div>
+    </nav>
+
+    <!-- main hero section -->
+    <section id="home" class="max-w-4xl mx-auto px-6 py-20 text-center fade-in">
+        <div class="floating mb-8">
+            <i data-lucide="heart" class="w-16 h-16 text-pink-500 mx-auto fill-pink-200"></i>
+        </div>
+        
+        <h1 class="text-5xl md:text-7xl font-bold mb-6 gradient-text handwriting leading-tight">
+            Hey You
+        </h1>
+        
+        <p class="text-xl md:text-2xl text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+            I made this website because I'm kinda bad at saying things in person, 
+            but I wanted you to know how I feel. So here it is, coded with lots of 
+            <span class="text-pink-600 font-semibold">love</span> (and some stackoverflow help lol).
+        </p>
+        
+        <button onclick="showSecret()" class="bg-pink-500 hover:bg-pink-600 text-white px-8 py-3 rounded-full font-semibold shadow-lg transform hover:scale-105 transition-all duration-300 flex items-center gap-2 mx-auto">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+            Click Here
+        </button>
+        
+        <div id="secretMessage" class="hidden mt-8 p-6 bg-white rounded-2xl shadow-xl max-w-lg mx-auto border-2 border-pink-200">
+            <p class="text-lg text-gray-700">Psst... I think you're really pretty too 😳</p>
+        </div>
+    </section>
+
+    <!-- the voice section - super important -->
+    <section id="voice" class="max-w-5xl mx-auto px-6 py-16">
+        <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 secret-hover border border-pink-100">
+            <div class="flex flex-col md:flex-row items-center gap-8">
+                <div class="flex-1">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i data-lucide="music" class="w-8 h-8 text-purple-500"></i>
+                        <h2 class="text-3xl font-bold text-gray-800">Your Voice</h2>
+                    </div>
+                    <p class="text-lg text-gray-600 leading-relaxed mb-4">
+                        Okay so I have to say this... <span class="text-pink-600 font-bold text-xl">your voice is literally so attractive</span>. 
+                        Like, whenever you talk I kinda just stop thinking and listen. 
+                        It's weird but in a good way? I could listen to you talk about 
+                        literally anything for hours.
+                    </p>
+                    <p class="text-gray-500 italic">
+                        // yes i actually coded this at 2am thinking about your voice lol
+                    </p>
+                </div>
+                <div class="flex-1 flex justify-center">
+                    <div class="relative">
+                        <div class="w-64 h-64 bg-gradient-to-br from-pink-200 to-purple-200 rounded-full flex items-center justify-center shadow-inner">
+                            <div class="flex gap-1 items-end h-16">
+                                <div class="w-3 bg-pink-500 rounded-full animate-pulse" style="height: 20px; animation-delay: 0s"></div>
+                                <div class="w-3 bg-pink-500 rounded-full animate-pulse" style="height: 40px; animation-delay: 0.1s"></div>
+                                <div class="w-3 bg-purple-500 rounded-full animate-pulse" style="height: 60px; animation-delay: 0.2s"></div>
+                                <div class="w-3 bg-pink-500 rounded-full animate-pulse" style="height: 35px; animation-delay: 0.3s"></div>
+                                <div class="w-3 bg-purple-500 rounded-full animate-pulse" style="height: 50px; animation-delay: 0.4s"></div>
+                            </div>
+                        </div>
+                        <!-- floating hearts around the audio visualizer -->
+                        <i data-lucide="heart" class="w-6 h-6 text-pink-400 absolute -top-4 -right-4 fill-current opacity-60 floating"></i>
+                        <i data-lucide="heart" class="w-4 h-4 text-purple-400 absolute -bottom-2 -left-4 fill-current opacity-60 floating" style="animation-delay: 1s"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- reasons grid -->
+    <section id="why" class="max-w-6xl mx-auto px-6 py-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800 handwriting">
+            Reasons Why You're Amazing
+        </h2>
+        
+        <div class="grid md:grid-cols-3 gap-6">
+            <!-- card 1 -->
+            <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border-t-4 border-pink-400">
+                <i data-lucide="smile" class="w-10 h-10 text-pink-500 mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">Your Laugh</h3>
+                <p class="text-gray-600">It makes my day better every single time. Even through the phone.</p>
+            </div>
+            
+            <!-- card 2 -->
+            <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border-t-4 border-purple-400">
+                <i data-lucide="star" class="w-10 h-10 text-purple-500 mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">How Smart You Are</h3>
+                <p class="text-gray-600">You literally know everything and I'm just here like "wow okay"</p>
+            </div>
+            
+            <!-- card 3 -->
+            <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border-t-4 border-blue-400">
+                <i data-lucide="coffee" class="w-10 h-10 text-blue-500 mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">The Little Things</h3>
+                <p class="text-gray-600">How you remember stuff I said days ago. It means a lot.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- interactive note section -->
+    <section class="max-w-3xl mx-auto px-6 py-16 text-center">
+        <div class="bg-gradient-to-r from-pink-100 to-purple-100 rounded-3xl p-8 md:p-12 relative overflow-hidden">
+            <i data-lucide="quote" class="w-12 h-12 text-pink-300 absolute top-4 left-4 opacity-50"></i>
+            
+            <p class="text-2xl md:text-3xl font-medium text-gray-700 mb-6 relative z-10">
+                "I don't know much about love, but I know I like talking to you. 
+                Especially when you call and I hear your voice."
+            </p>
+            
+            <div class="flex justify-center gap-2 mt-8">
+                <button onclick="addHeart()" class="bg-white text-pink-600 px-6 py-2 rounded-full shadow-md hover:shadow-lg transition flex items-center gap-2 font-semibold">
+                    <i data-lucide="heart" class="w-5 h-5"></i>
+                    Send Love
+                </button>
+            </div>
+            
+            <div id="heartContainer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+        </div>
+    </section>
+
+    <!-- footer -->
+    <footer class="text-center py-12 text-gray-500 text-sm">
+        <p class="handwriting text-xl text-pink-600 mb-2">Made with 💻 and 💕</p>
+        <p>by someone who thinks you're really cool</p>
+        <p class="mt-4 text-xs text-gray-400">// debug: feelings = true; sleep = false;</p>
+    </footer>
+
+    <script>
+        // initialize lucide icons
+        lucide.createIcons();
+        
+        // secret message function
+        function showSecret() {
+            const msg = document.getElementById('secretMessage');
+            msg.classList.remove('hidden');
+            msg.classList.add('fade-in');
+            
+            // console easter egg for developers who inspect
+            console.log("💕 She clicked the button! Success!");
+            console.log("🎵 Voice status: Attractive");
+            console.log("⏰ Coded at: 2:34 AM");
+        }
+        
+        // floating hearts animation when button clicked
+        function addHeart() {
+            const container = document.getElementById('heartContainer');
+            const heart = document.createElement('div');
+            heart.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#ec4899" stroke="#ec4899" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+            heart.style.position = 'absolute';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = '100%';
+            heart.style.transform = 'scale(' + (Math.random() * 0.5 + 0.5) + ')';
+            heart.style.animation = 'floatUp 3s ease-out forwards';
+            heart.style.opacity = '0.8';
+            
+            container.appendChild(heart);
+            
+            // remove after animation
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+        
+        // add floatUp animation dynamically
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatUp {
+                to {
+                    transform: translateY(-100vh) scale(1.5);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollContent({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // typing effect for the title (cuz why not)
+        const title = document.querySelector('h1');
+        const originalText = title.textContent;
+        title.textContent = '';
+        let i = 0;
+        
+        function typeWriter() {
+            if (i < originalText.length) {
+                title.textContent += originalText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 150);
+            }
+        }
+        
+        // start typing effect after a slight delay
+        setTimeout(typeWriter, 500);
+        
+        // console log for nerds who check console (hi!)
+        console.log("%c Hey! ", "background: #ec4899; color: white; font-size: 20px; padding: 10px; border-radius: 5px;");
+        console.log("%c If you're reading this, you should know she's amazing and her voice is literally the best thing ever. ", "color: #ec4899; font-size: 14px;");
+    </script>
+<script src="https://deepsite.hf.co/deepsite-badge.js"></script>
+</body>
+</html>
